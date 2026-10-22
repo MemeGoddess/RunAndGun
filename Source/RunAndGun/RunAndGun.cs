@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 
 using RunAndGun.Utilities;
@@ -31,7 +32,7 @@ namespace RunAndGun
             settings = GetSettings<Settings>();
 
             var harmony = new HarmonyLib.Harmony(ModIdentifier);
-            harmony.PatchAll();
+            harmony.PatchAll(Assembly.GetExecutingAssembly());
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
