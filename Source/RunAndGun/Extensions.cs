@@ -9,6 +9,14 @@ namespace RunAndGun
 {
     public static class Extensions
     {
+        extension(Pawn pawn)
+        {
+            public bool RunAndGunEnabled() => 
+                pawn.TryGetComp<CompRunAndGun>() is { isEnabled: true };
+            
+            internal bool CanRunAndGunNow() =>
+                !pawn.stances.stunner.Stunned && pawn.TryGetComp<CompRunAndGun>() is { isEnabled: true };
+        }
         public static bool HasRangedWeapon(this Pawn instance)
         {
             if(instance.equipment != null && instance.equipment.Primary != null && instance.equipment.Primary.def.IsWeaponUsingProjectiles)

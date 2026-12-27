@@ -48,7 +48,7 @@ namespace RunAndGun
             maxWeightRanged += 1;
             maxWeightTotal = Math.Max(maxWeightMelee, maxWeightRanged);
 
-            bool combatExtendedLoaded = AssemblyExists("CombatExtended");
+            bool combatExtendedLoaded = CompatibilityHelper.CombatExtendedInstalled;
             if (combatExtendedLoaded && !dialogCEShown)
             {
                 Find.WindowStack.Add(new Dialog_CE("RG_Dialog_CE_Title".Translate(), "RG_Dialog_CE_Description".Translate()));

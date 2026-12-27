@@ -33,18 +33,20 @@ namespace RunAndGun.Harmony
         }
         static void checkForAutoAttack(JobDriver_Goto __instance)
         {
-            if ((__instance.pawn.story is { } tracker &&
-                 tracker.DisabledWorkTagsBackstoryAndTraits.HasFlag(WorkTags.Violent))
-                || __instance.pawn.Faction == null
-                || __instance.pawn.stances.curStance is Stance_RunAndGun
-                || __instance.pawn.jobs.curJob.def != JobDefOf.Goto
-                || __instance.pawn.drafter is { FireAtWill: false }) return;
+            var pawn = __instance.pawn;
+            if (pawn == null
+                || (__instance.pawn.story is { } tracker &&
+                    tracker.DisabledWorkTagsBackstoryAndTraits.HasFlag(WorkTags.Violent))
+                || pawn.Faction == null
+                || pawn.stances.curStance is Stance_Busy
+                || pawn.jobs.curJob.def != JobDefOf.Goto
+                || pawn.drafter is { FireAtWill: false })
+                return;
                     
-            var comp = __instance.pawn.TryGetComp<CompRunAndGun>();
-            if (!(comp is { isEnabled: true }))
+            if (!pawn.RunAndGunEnabled())
                 return;
             
-            var verb = __instance.pawn.TryGetAttackVerb(null);
+            var verb = pawn.TryGetAttackVerb(null);
             if (verb == null) 
                 return;
             
@@ -52,9 +54,9 @@ namespace RunAndGun.Harmony
             if (verb.IsIncendiary_Ranged()) 
                 targetScanFlags |= TargetScanFlags.NeedNonBurning;
             
-            var thing = (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(__instance.pawn, targetScanFlags, null, 0f, 9999f);
-            if (thing != null && !(verb.IsMeleeAttack && __instance.pawn.CanReachImmediate(thing, PathEndMode.Touch))) //Don't allow melee attacks, but take into account ranged animals or dual wield users
-                __instance.pawn.TryStartAttack(thing);
+            var thing = (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(pawn, targetScanFlags, null, 0f, 9999f);
+            if (thing != null && !(verb.IsMeleeAttack && pawn.CanReachImmediate(thing, PathEndMode.Touch))) //Don't allow melee attacks, but take into account ranged animals or dual wield users
+                pawn.TryStartAttack(thing);
         }
 
     }
