@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using Verse;
@@ -15,12 +16,22 @@ namespace RunAndGun.Harmony
             CodeInstruction[] codeInstructions = [.. instructions];
             var matcher = new CodeMatcher(codeInstructions);
 
+            MethodInfo[] potentialMethodCalls =
+            [ 
+                AccessTools.PropertyGetter(typeof(Pawn_StanceTracker), nameof(Pawn_StanceTracker.FullBodyBusy)),
+                AccessTools.Method("CombatMotion.MeleeFootwork:PathBusy"),
+                AccessTools.Method("CombatMotion.MovingFire:PathBusy"),
+                AccessTools.Method("CombatMotion.SideFireDash:PathBusy")
+            ];
+
+            MethodInfo[] methodCalls = [.. potentialMethodCalls.Where(x => x != null)];
+
             matcher.MatchStartForward(
-                    new CodeMatch(OpCodes.Ldarg_0),
-                    new CodeMatch(OpCodes.Ldfld, AccessTools.Field(typeof(Pawn_PathFollower), "pawn")),
-                    new CodeMatch(OpCodes.Ldfld, AccessTools.Field(typeof(Pawn), "stances")),
-                    new CodeMatch(OpCodes.Callvirt, AccessTools.PropertyGetter(typeof(Pawn_StanceTracker), nameof(Pawn_StanceTracker.FullBodyBusy))),
-                    new CodeMatch(OpCodes.Brfalse_S));
+                new CodeMatch(OpCodes.Ldarg_0),
+                new CodeMatch(OpCodes.Ldfld, AccessTools.Field(typeof(Pawn_PathFollower), "pawn")),
+                new CodeMatch(OpCodes.Ldfld, AccessTools.Field(typeof(Pawn), "stances")),
+                new CodeMatch(inst => methodCalls.Any(inst.Calls)),
+                new CodeMatch(OpCodes.Brfalse_S));
 
             if (matcher.IsInvalid)
             {
