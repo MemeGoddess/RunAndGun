@@ -29,4 +29,9 @@
   <RG_Action_Disable_Description>Отключить мод Беги и Стреляй</RG_Action_Disable_Description>
   <RG_Action_Enable_Description>Включает Беги и стреляй, режим, в котором пешки могут стрелять во время бега. Стрельба во время бега вызывает штрафы к точности и передвижению.</RG_Action_Enable_Description>
 
+  <RG_Dialog_CE_ConfirmButton>Разрешить</RG_Dialog_CE_ConfirmButton>
+  <RG_Dialog_CE_Description>Похоже, вы впервые запускаете эту версию RunAndGun вместе с Combat Extended. Эти моды совместимы, но стрельба на бегу доступна не для всех видов оружия.
+Рекомендуем разрешить Combat Extended выбрать, из какого оружия нельзя стрелять на бегу. Если вы согласитесь, список в RunAndGun будет заменён. Остальные настройки сохранятся.</RG_Dialog_CE_Description>
+  <RG_Dialog_CE_DisallowButton>Отказаться</RG_Dialog_CE_DisallowButton>
+  <RG_Dialog_CE_Title>Настройка RunAndGun для Combat Extended</RG_Dialog_CE_Title>
 </LanguageData>
